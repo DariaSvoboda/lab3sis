@@ -72,7 +72,6 @@ public class RabbitAndTurtle {
             }
         }
 
-
         System.out.println("Гонка завершена");
     }
 }
