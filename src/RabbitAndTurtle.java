@@ -37,14 +37,11 @@ public class RabbitAndTurtle {
     public static void main(String[] args) {
         System.out.println("Старт гонки");
 
-
-        AnimalThread rabbit = new AnimalThread("Кролик", Thread.NORM_PRIORITY + 3);
-        AnimalThread turtle = new AnimalThread("Черепаха", Thread.NORM_PRIORITY - 2);
-
+        AnimalThread rabbit = new AnimalThread("Кролик", Thread.NORM_PRIORITY);
+        AnimalThread turtle = new AnimalThread("Черепаха", Thread.NORM_PRIORITY );
 
         rabbit.start();
         turtle.start();
-
 
         while (rabbit.isAlive() && turtle.isAlive()) {
             try {
@@ -56,19 +53,15 @@ public class RabbitAndTurtle {
                 System.out.println("Текущий счёт: Кролик=" + rabbitMeters +
                         "м, Черепаха=" + turtleMeters + "м ");
 
-
-                if (rabbitMeters - turtleMeters >= 2) {
-
+                if (rabbitMeters - turtleMeters >= 5) {
                     turtle.setPriority(Thread.MAX_PRIORITY);
                     rabbit.setPriority(Thread.MIN_PRIORITY);
                     System.out.println("Черепаха ускоряется");
-                } else if (turtleMeters - rabbitMeters >= 2) {
-
+                } else if (turtleMeters - rabbitMeters >= 5) {
                     rabbit.setPriority(Thread.MAX_PRIORITY);
                     turtle.setPriority(Thread.MIN_PRIORITY);
                     System.out.println("Кролик ускоряется");
                 } else {
-
                     rabbit.setPriority(Thread.NORM_PRIORITY);
                     turtle.setPriority(Thread.NORM_PRIORITY);
                     System.out.println("Гонка равная");
@@ -79,12 +72,6 @@ public class RabbitAndTurtle {
             }
         }
 
-        try {
-            rabbit.join();
-            turtle.join();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
 
         System.out.println("Гонка завершена");
     }
